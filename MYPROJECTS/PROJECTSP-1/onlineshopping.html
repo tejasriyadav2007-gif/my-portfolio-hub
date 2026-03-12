@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+  <title>Advanced Online Shop</title>
+ </head>
+
+<body>
+  <nav>
+    <div class="logo">My Online Shop 🛒</div>
+    <div>Cart <span class="cart-count" id="count">0</span></div>
+  </nav>
+
+  <header>
+    <h1>Welcome to Our Store</h1>
+    <p>Best products at affordable prices</p>
+  </header>
+
+  <section>
+    <h2>Products</h2>
+    <div class="products">
+
+      <div class="shop-card">
+        <img src="smartwatch.jpg" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p class="price">₹2,499</p>
+        <button onclick="addToCart('Smart Watch',2499)">Add to Cart</button>
+      </div>
+
+      <div class="shop-card">
+        <img src="wireless Headphones.jpg" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p class="price">₹1,899</p>
+        <button onclick="addToCart('Headphones',1899)">Add to Cart</button>
+      </div>
+
+      <div class="shop-card">
+        <img src="Sports Shoes.jpg" alt="Shoes">
+        <h3>Sports Shoes</h3>
+        <p class="price">₹2,199</p>
+        <button onclick="addToCart('Shoes',2199)">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Your Cart</h2>
+    <div class="cart">
+      <ul id="cartList"></ul>
+      <p><b>Total: ₹<span id="total">0</span></b></p>
+      <button class="checkout" onclick="checkout()">Checkout</button>
+      <p id="message" style="color:green;font-weight:bold"></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 My Online Shop
+  </footer>
+
+  <script>
+    let total = 0;
+    let count = 0;
+
+    function addToCart(name, price){
+      const li = document.createElement('li');
+      li.textContent = name + ' — ₹' + price;
+      document.getElementById('cartList').appendChild(li);
+
+      total += price;
+      count++;
+
+      document.getElementById('total').textContent = total;
+      document.getElementById('count').textContent = count;
+    }
+
+    function checkout(){
+      if(count === 0){
+        alert('Your cart is empty');
+        return;
+      }
+      document.getElementById('message').textContent =
+        'Order placed successfully! Thank you for shopping ';
+    }
+  </script>
+
+</body>
+</html>

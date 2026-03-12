@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../Documents/EXERCISE HTML/Datathon/PROJECTS HTML"
+		},
+		{
+			"path": "../PROJECT SP-1"
+		},
+		{
+			"path": "../PROJECT WPL-2"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "PROJECT SP-1"
+	}
+}
